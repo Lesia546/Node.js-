@@ -2,18 +2,13 @@
  * Модуль publications — публічний інтерфейс.
  * Відповідальність: оголошення та їхній життєвий цикл.
  * Дозволені залежності: лише db (spec.md, розділ 2).
- * Інші модулі імпортують лише цей файл.
+ * Інші модулі й composition імпортують лише цей файл.
  */
 export const MODULE_NAME = "publications";
 
-/** Єдиний enum статусів публікації (spec.md, розділ 3). */
-export const PUBLICATION_STATUSES = [
-  "draft",
-  "pending",
-  "published",
-  "rejected",
-  "hidden",
-  "completed",
-] as const;
-
-export type PublicationStatus = (typeof PUBLICATION_STATUSES)[number];
+export { PUBLICATION_STATUSES } from "./types";
+export type { Publication, PublicationRepository, PublicationStatus } from "./types";
+export { createPublicationService } from "./service";
+export type { PublicationService } from "./service";
+export { registerPublicationRoutes } from "./routes";
+export { createStaticPublicationRepository } from "./repository.static";
