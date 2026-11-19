@@ -54,6 +54,39 @@ module.exports = {
       from: { path: "^src/db/" },
       to: { path: "^src/modules/" },
     },
+    {
+      name: "infra-no-module-deps",
+      severity: "error",
+      comment:
+        "Спільна інфраструктура (context, logger, errors, http) не залежить від бізнес-модулів.",
+      from: { path: "^src/(context|logger|errors|http)/" },
+      to: { path: "^src/modules/" },
+    },
+    {
+      name: "outside-via-module-index",
+      severity: "error",
+      comment: "Код поза модулями (composition, http) імпортує модулі лише через index.ts.",
+      from: { path: "^src/", pathNot: "^src/modules/" },
+      to: { path: "^src/modules/[^/]+/", pathNot: "^src/modules/[^/]+/index\\.ts$" },
+    },
+    {
+      name: "repository-only-via-index",
+      severity: "error",
+      comment:
+        "Конкретні репозиторії підключає лише index.ts модуля (для composition): сервіси й роути знають лише інтерфейс (ADR-0005).",
+      from: {
+        path: "^src/modules/[^/]+/",
+        pathNot: "^src/modules/[^/]+/(index|repository[^/]*)\\.ts$",
+      },
+      to: { path: "^src/modules/[^/]+/repository[^/]*\\.ts$" },
+    },
+    {
+      name: "sql-only-in-repositories",
+      severity: "error",
+      comment: "SQL і транзакції лише в репозиторіях: роути й сервіси не звертаються до src/db.",
+      from: { path: "^src/modules/[^/]+/(routes|service)\\.ts$" },
+      to: { path: "^src/db/" },
+    },
     ...moduleRules,
   ],
   options: {
